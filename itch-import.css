@@ -1,0 +1,6 @@
+@import url("https://cdn.jsdelivr.net/gh/ValentinusMarvel/itch-profile@v1.0.0/profile.css");
+
+/* Fallback warna langit instan saat CSS penuh dimuat */
+.user_page {
+  background: linear-gradient(168deg, #DEF2FF 0%, #EFF7FF 28%, #FFF8EC 62%, #FBEFFB 100%) fixed #FFF8EC;
+}

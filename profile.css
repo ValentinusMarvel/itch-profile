@@ -1,0 +1,1158 @@
+/* ==========================================================================
+   ValentinusMarvel Custom CSS for itch.io (ValentinusMarvel/itch-profile)
+   Dimuat via jsDelivr @import (lihat itch-import.css) agar lolos batas 5120
+   karakter pada kotak Custom CSS profil itch.io.
+   Semua selector di-scope ke .user_page agar tidak mengganggu UI global.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Silkscreen:wght@400;700&family=Space+Mono:wght@400;700&display=swap");
+
+/* ---------- 1. Tokens, Sunlit Sky Canvas & Custom Cursor ---------- */
+.user_page {
+  --ink: #27223B;
+  --ink-soft: #5A5373;
+  --paper: #FFFDF8;
+  --sky-top: #DEF2FF;
+  --sky-mid: #FFF8EC;
+  --sky-bot: #FBEFFB;
+  --sun: #FFD84D;
+  --accent-blue: #2B7DE9;
+  --accent-coral: #F25F70;
+  --accent-mint: #18A98E;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --cursor-idle: url("https://img.itch.zone/aW1nLzMzNzUzODA1LnBuZw==/original/DNQjfo.png") 2 2, auto;
+  --cursor-active: url("https://img.itch.zone/aW1nLzMzNzUzODIwLnBuZw==/original/UjL0WD.png") 8 2, pointer;
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Nunito", "Fredoka", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: 1.6;
+  cursor: var(--cursor-idle);
+
+  background-color: var(--sky-mid);
+  background-image:
+    radial-gradient(rgba(138, 102, 232, 0.13) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(43, 125, 233, 0.11) 1.5px, transparent 1.5px),
+    linear-gradient(168deg, var(--sky-top) 0%, #EFF7FF 28%, var(--sky-mid) 62%, var(--sky-bot) 100%);
+  background-size: 30px 30px, 30px 30px, 100% 100%;
+  background-position: 0 0, 15px 15px, 0 0;
+  background-attachment: scroll, fixed, fixed;
+}
+
+.user_page a,
+.user_page button,
+.user_page .game_cell,
+.user_page .game_cell a,
+.user_page .custom-sticker,
+.user_page .custom-mascot,
+.user_page .user_links a,
+.user_page .header h1 {
+  cursor: var(--cursor-active);
+}
+
+.user_page a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.user_page a:hover {
+  color: var(--accent-coral);
+}
+
+/* ---------- 2. Living Multi-Depth Sky Parallax Stage (Pure CSS) ---------- */
+.user_page .custom-sky-stage {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.user_page .custom-sun-halo {
+  position: absolute;
+  top: -110px;
+  right: 5%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 133, 0.72) 0%,
+    rgba(255, 224, 153, 0.34) 38%,
+    rgba(255, 224, 153, 0) 72%
+  );
+  animation: skySunBreathe 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.user_page .custom-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.48;
+  will-change: transform;
+}
+
+.user_page .custom-orb-mint {
+  width: 380px;
+  height: 380px;
+  bottom: 12%;
+  left: -90px;
+  background: radial-gradient(circle, #A7F3DF 0%, rgba(167, 243, 223, 0) 72%);
+  animation: skyOrbDrift 24s ease-in-out infinite;
+}
+
+.user_page .custom-orb-peach {
+  width: 340px;
+  height: 340px;
+  top: 44%;
+  right: -80px;
+  background: radial-gradient(circle, #FFD2D9 0%, rgba(255, 210, 217, 0) 72%);
+  animation: skyOrbDrift 21s ease-in-out infinite reverse;
+}
+
+.user_page .custom-hill {
+  position: absolute;
+  bottom: -140px;
+  border-radius: 50% 50% 0 0;
+  will-change: transform;
+}
+
+.user_page .custom-hill-back {
+  left: -12%;
+  width: 68vw;
+  height: 240px;
+  background: linear-gradient(180deg, rgba(188, 228, 255, 0.42) 0%, rgba(210, 236, 255, 0.12) 100%);
+  animation: skyHillSway 22s ease-in-out infinite;
+}
+
+.user_page .custom-hill-mid {
+  right: -14%;
+  width: 72vw;
+  height: 225px;
+  background: linear-gradient(180deg, rgba(190, 244, 226, 0.42) 0%, rgba(215, 248, 236, 0.1) 100%);
+  animation: skyHillSway 18s ease-in-out infinite reverse;
+}
+
+.user_page .custom-hill-front {
+  left: 18%;
+  width: 64vw;
+  height: 195px;
+  background: linear-gradient(180deg, rgba(255, 236, 186, 0.36) 0%, rgba(255, 244, 214, 0.08) 100%);
+  animation: skyHillSway 26s ease-in-out infinite -5s;
+}
+
+.user_page .custom-cloud {
+  position: absolute;
+  left: -220px;
+  will-change: transform;
+}
+
+.user_page .custom-puff {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 250, 255, 0.88) 100%);
+  box-shadow:
+    -26px 5px 0 -4px rgba(255, 255, 255, 0.88),
+    28px 6px 0 -6px rgba(255, 255, 255, 0.86),
+    0 12px 24px -8px rgba(84, 146, 214, 0.16);
+  animation: skyCloudBob 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.user_page .custom-puff::before {
+  content: "";
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  top: -26px;
+  left: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #FFFFFF 0%, #F4FAFF 85%);
+}
+
+.user_page .custom-puff::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: -17px;
+  right: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #FFFFFF 0%, #F2F9FF 85%);
+}
+
+.user_page .custom-cloud-1 {
+  top: 11%;
+  animation: skyCloudDrift 36s linear infinite -6s;
+}
+.user_page .custom-cloud-1 .custom-puff {
+  animation-duration: 6.8s;
+}
+
+.user_page .custom-cloud-2 {
+  top: 25%;
+  opacity: 0.68;
+  animation: skyCloudDrift 54s linear infinite -27s;
+}
+.user_page .custom-cloud-2 .custom-puff {
+  width: 74px;
+  height: 25px;
+  box-shadow:
+    -19px 4px 0 -3px rgba(255, 255, 255, 0.86),
+    20px 5px 0 -4px rgba(255, 255, 255, 0.84),
+    0 10px 20px -8px rgba(84, 146, 214, 0.14);
+  animation-duration: 8.4s;
+  animation-delay: -2s;
+}
+.user_page .custom-cloud-2 .custom-puff::before {
+  width: 40px;
+  height: 40px;
+  top: -20px;
+  left: 9px;
+}
+.user_page .custom-cloud-2 .custom-puff::after {
+  width: 30px;
+  height: 30px;
+  top: -13px;
+  right: 9px;
+}
+
+.user_page .custom-cloud-3 {
+  top: 47%;
+  opacity: 0.78;
+  animation: skyCloudDrift 44s linear infinite -15s;
+}
+.user_page .custom-cloud-3 .custom-puff {
+  width: 112px;
+  height: 36px;
+  animation-duration: 7.6s;
+  animation-delay: -4s;
+}
+.user_page .custom-cloud-3 .custom-puff::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 16px;
+}
+.user_page .custom-cloud-3 .custom-puff::after {
+  width: 46px;
+  height: 46px;
+  top: -20px;
+  right: 14px;
+}
+
+.user_page .custom-cloud-4 {
+  top: 66%;
+  opacity: 0.6;
+  animation: skyCloudDrift 62s linear infinite -42s;
+}
+.user_page .custom-cloud-4 .custom-puff {
+  width: 68px;
+  height: 22px;
+  box-shadow:
+    -17px 3px 0 -3px rgba(255, 255, 255, 0.84),
+    18px 4px 0 -4px rgba(255, 255, 255, 0.82),
+    0 8px 18px -6px rgba(84, 146, 214, 0.13);
+  animation-duration: 9.2s;
+  animation-delay: -1s;
+}
+.user_page .custom-cloud-4 .custom-puff::before {
+  width: 36px;
+  height: 36px;
+  top: -18px;
+  left: 8px;
+}
+.user_page .custom-cloud-4 .custom-puff::after {
+  width: 28px;
+  height: 28px;
+  top: -12px;
+  right: 8px;
+}
+
+.user_page .custom-cloud-5 {
+  top: 81%;
+  opacity: 0.74;
+  animation: skyCloudDrift 40s linear infinite -29s;
+}
+.user_page .custom-cloud-5 .custom-puff {
+  width: 88px;
+  height: 28px;
+  animation-duration: 6.4s;
+  animation-delay: -3s;
+}
+
+.user_page .custom-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(
+    50% 0%, 62% 38%, 100% 50%, 62% 62%,
+    50% 100%, 38% 62%, 0% 50%, 38% 38%
+  );
+  opacity: 0.78;
+  will-change: transform, opacity;
+}
+
+.user_page .custom-star-1 { top: 15%; left: 9%; background: #FFCA3A; animation: skyStarTwinkle 5.5s ease-in-out infinite; }
+.user_page .custom-star-2 { top: 23%; right: 11%; width: 15px; height: 15px; background: #FF708D; animation: skyStarTwinkle 6.8s ease-in-out infinite -1.5s; }
+.user_page .custom-star-3 { top: 44%; left: 4%; width: 14px; height: 14px; background: #38C6B4; animation: skyStarTwinkle 6.2s ease-in-out infinite -3s; }
+.user_page .custom-star-4 { top: 58%; right: 6%; width: 20px; height: 20px; background: #A78BFA; animation: skyStarTwinkle 7.4s ease-in-out infinite -2s; }
+.user_page .custom-star-5 { top: 75%; left: 11%; width: 16px; height: 16px; background: #5BB2FA; animation: skyStarTwinkle 5.9s ease-in-out infinite -4s; }
+.user_page .custom-star-6 { top: 86%; right: 14%; width: 14px; height: 14px; background: #FFCA3A; animation: skyStarTwinkle 6.5s ease-in-out infinite -0.8s; }
+
+.user_page .custom-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(216, 242, 255, 0.42) 55%,
+    rgba(162, 224, 255, 0.24) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(59, 139, 235, 0.12);
+  will-change: transform;
+}
+
+.user_page .custom-bubble-1 { width: 26px; height: 26px; top: 34%; left: 7%; animation: skyBubbleFloat 11s ease-in-out infinite; }
+.user_page .custom-bubble-2 { width: 18px; height: 18px; top: 18%; right: 18%; animation: skyBubbleFloat 9.5s ease-in-out infinite -3s; }
+.user_page .custom-bubble-3 { width: 30px; height: 30px; top: 70%; right: 4%; animation: skyBubbleFloat 13s ease-in-out infinite -6s; }
+.user_page .custom-bubble-4 { width: 16px; height: 16px; top: 82%; left: 22%; animation: skyBubbleFloat 10.5s ease-in-out infinite -2s; }
+
+.user_page .custom-plus {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  opacity: 0.52;
+  will-change: transform;
+}
+.user_page .custom-plus::before,
+.user_page .custom-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+}
+.user_page .custom-plus::before { top: 5px; left: 0; width: 14px; height: 4px; }
+.user_page .custom-plus::after { top: 0; left: 5px; width: 4px; height: 14px; }
+.user_page .custom-plus-1 { top: 29%; right: 5%; color: #5BB2FA; animation: skyCharmSpin 12s ease-in-out infinite; }
+.user_page .custom-plus-2 { top: 62%; left: 7%; color: #FF87A2; animation: skyCharmSpin 15s ease-in-out infinite reverse; }
+.user_page .custom-plus-3 { top: 10%; left: 22%; color: #36C2A8; animation: skyCharmSpin 14s ease-in-out infinite -4s; }
+
+.user_page .custom-dot-charm {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.65;
+  will-change: transform;
+}
+.user_page .custom-dot-1 { width: 9px; height: 9px; top: 51%; right: 12%; background: #FFB563; animation: skyBubbleFloat 8.5s ease-in-out infinite -1s; }
+.user_page .custom-dot-2 { width: 8px; height: 8px; top: 39%; left: 14%; background: #C084FC; animation: skyBubbleFloat 9.8s ease-in-out infinite -4s; }
+.user_page .custom-dot-3 { width: 10px; height: 10px; top: 89%; left: 6%; background: #4AD6B8; animation: skyBubbleFloat 7.8s ease-in-out infinite -2s; }
+
+@keyframes skySunBreathe {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.08) translate3d(-12px, 10px, 0); }
+}
+@keyframes skyOrbDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+}
+@keyframes skyHillSway {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, -8px, 0); }
+}
+@keyframes skyCloudDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(calc(115vw + 260px), 0, 0); }
+}
+@keyframes skyCloudBob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+  35% { transform: translate3d(0, -9px, 0) scale(1.03, 0.97); }
+  70% { transform: translate3d(0, 4px, 0) scale(0.98, 1.02); }
+}
+@keyframes skyStarTwinkle {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.92) rotate(0deg); opacity: 0.58; }
+  50% { transform: translate3d(0, -12px, 0) scale(1.18) rotate(28deg); opacity: 0.95; }
+}
+@keyframes skyBubbleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10px, -22px, 0) scale(1.06); }
+}
+@keyframes skyCharmSpin {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-6px, -14px, 0) rotate(45deg); }
+}
+@keyframes mascotWiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  35% { transform: rotate(5deg) scale(1.06) translateY(-3px); }
+  70% { transform: rotate(-2deg) scale(1.02); }
+}
+
+/* ---------- 3. Unified Die-Cut Title Sticker & Live itch.io Layout Fixes ---------- */
+.user_page .header {
+  position: relative;
+  z-index: 3;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 36px 22px 0 22px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.user_page .header h1 {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 14px;
+  font-family: "Silkscreen", "Fredoka", monospace !important;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  transform: rotate(-1.2deg);
+  text-shadow:
+    3px 0 0 #FFFFFF,
+    -3px 0 0 #FFFFFF,
+    0 3px 0 #FFFFFF,
+    0 -3px 0 #FFFFFF,
+    2px 2px 0 #FFFFFF,
+    -2px 2px 0 #FFFFFF,
+    2px -2px 0 #FFFFFF,
+    -2px -2px 0 #FFFFFF,
+    0 6px 16px rgba(39, 34, 59, 0.14);
+  transition: transform 0.3s var(--spring);
+}
+
+.user_page .header h1:hover {
+  transform: rotate(0deg) scale(1.04) translateY(-2px);
+}
+
+.user_page .inner_column,
+.user_page .columns {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  max-width: 1020px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 4px 22px 48px 22px !important;
+  box-sizing: border-box !important;
+  gap: 8px !important;
+}
+
+.user_page .profile_column,
+.user_page .grid_column {
+  position: static !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.user_page .profile_column {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.user_page .grid_column {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.user_page .user_links {
+  position: relative;
+  z-index: 3;
+  order: -1;
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 18px 0 !important;
+  padding: 0 !important;
+}
+
+.user_page .user_links .link_group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: "Nunito", "Fredoka", sans-serif !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px -2px rgba(39, 34, 59, 0.08);
+  transition: transform 0.22s var(--spring), background-color 0.2s ease;
+}
+
+.user_page .user_links .link_group:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.user_page .user_links a {
+  color: var(--ink-soft) !important;
+  text-decoration: none !important;
+}
+
+.user_page .user_links a:hover {
+  color: var(--accent-blue) !important;
+}
+
+/* ---------- 4. Playful Indie Booklet Bio Card + Pure-CSS Smiley Mascot ---------- */
+.user_page .user_profile {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.user_page .custom-intro-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 26px 30px;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 249, 236, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 26px;
+  border: 4px solid #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(39, 34, 59, 0.05),
+    0 10px 24px -10px rgba(39, 34, 59, 0.09),
+    0 24px 48px -20px rgba(84, 128, 196, 0.16);
+}
+
+.user_page .custom-intro-card::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  border-radius: 18px;
+  border: 2px dashed rgba(39, 34, 59, 0.09);
+  pointer-events: none;
+}
+
+.user_page .custom-intro-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+  min-width: 0;
+}
+
+.user_page .custom-mascot {
+  position: relative;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 32% 28%, #FFF3A8 0%, #FFD84D 58%, #F7C22E 100%);
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 2px 4px rgba(39, 34, 59, 0.08),
+    0 10px 20px -8px rgba(217, 152, 10, 0.45);
+  transform: rotate(-4deg);
+  transition: transform 0.32s var(--spring);
+}
+
+.user_page .custom-intro-card:hover .custom-mascot {
+  animation: mascotWiggle 0.65s var(--spring);
+}
+
+.user_page .custom-mascot-eye {
+  position: absolute;
+  top: 23px;
+  width: 7px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+.user_page .custom-mascot-eye-l { left: 17px; }
+.user_page .custom-mascot-eye-r { right: 17px; }
+
+.user_page .custom-mascot-cheek {
+  position: absolute;
+  top: 33px;
+  width: 9px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 118, 150, 0.72);
+}
+.user_page .custom-mascot-cheek-l { left: 10px; }
+.user_page .custom-mascot-cheek-r { right: 10px; }
+
+.user_page .custom-mascot-mouth {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: 14px;
+  height: 8px;
+  margin-left: -7px;
+  border-bottom: 3px solid var(--ink);
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  border-radius: 0 0 12px 12px;
+  box-sizing: border-box;
+}
+
+.user_page .custom-intro-copy {
+  text-align: left;
+}
+
+.user_page .custom-intro-lead {
+  font-family: "Fredoka", "Nunito", sans-serif !important;
+  font-size: clamp(19px, 2.3vw, 23px);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+  line-height: 1.25;
+}
+
+.user_page .custom-intro-text {
+  font-family: "Nunito", "Segoe UI", sans-serif !important;
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 48ch;
+  line-height: 1.62;
+}
+
+.user_page .custom-sticker-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px;
+  justify-items: center;
+  flex-shrink: 0;
+}
+
+.user_page .custom-sticker {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: "Space Mono", monospace !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2.5px solid #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(39, 34, 59, 0.06),
+    0 6px 14px -5px rgba(39, 34, 59, 0.14);
+  transition: transform 0.28s var(--spring), box-shadow 0.24s ease;
+  user-select: none;
+}
+
+.user_page .custom-sticker-puzzle { background: #CFEAFF; color: #124E8C; transform: rotate(-4deg); }
+.user_page .custom-sticker-sim { background: #C9F5E8; color: #0B6150; transform: rotate(3.2deg); }
+.user_page .custom-sticker-action { background: #E8D7FF; color: #53219B; transform: rotate(2.6deg); }
+.user_page .custom-sticker-browser { background: #FFE8A3; color: #7D4A00; transform: rotate(-3.2deg); }
+
+.user_page .custom-sticker:hover {
+  transform: translateY(-4px) rotate(0deg) scale(1.09);
+  box-shadow:
+    0 2px 4px rgba(39, 34, 59, 0.07),
+    0 10px 18px -6px rgba(39, 34, 59, 0.2);
+}
+
+/* ---------- 5. Games Section Divider (Lines via ::before/::after) ---------- */
+.user_page .custom-games-heading {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  margin: 6px 0 26px 0;
+}
+
+.user_page .custom-games-heading::before,
+.user_page .custom-games-heading::after {
+  content: "";
+  flex: 1;
+  max-width: 240px;
+  height: 2px;
+  border-radius: 999px;
+}
+
+.user_page .custom-games-heading::before {
+  background: linear-gradient(90deg, rgba(39, 34, 59, 0) 0%, rgba(39, 34, 59, 0.18) 100%);
+}
+
+.user_page .custom-games-heading::after {
+  background: linear-gradient(90deg, rgba(39, 34, 59, 0.18) 0%, rgba(39, 34, 59, 0) 100%);
+}
+
+.user_page .custom-games-plaque {
+  position: relative;
+  display: inline-block;
+  padding: 10px 30px;
+  font-family: "Silkscreen", "Fredoka", monospace !important;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 249, 236, 0.94) 100%);
+  border-radius: 999px;
+  border: 4px solid #FFFFFF;
+  transform: rotate(-1deg);
+  box-shadow:
+    0 1px 2px rgba(39, 34, 59, 0.05),
+    0 8px 18px -8px rgba(39, 34, 59, 0.1),
+    0 16px 32px -16px rgba(84, 128, 196, 0.18);
+  transition: transform 0.28s var(--spring), box-shadow 0.26s ease;
+}
+
+.user_page .custom-games-plaque::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(39, 34, 59, 0.12);
+  pointer-events: none;
+}
+
+.user_page .custom-games-plaque:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+/* ---------- 6. 3+2 Mosaic Bento Grid ---------- */
+.user_page .game_grid_widget {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 26px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+}
+
+/* Menjaga game berstatus HIDDEN di Edit theme tetap tersembunyi */
+.user_page .game_grid_widget .game_cell.hidden,
+.user_page .game_grid_widget .game_cell[style*="display: none"],
+.user_page .game_grid_widget .game_cell[style*="display:none"] {
+  display: none !important;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+1),
+.user_page .game_grid_widget .game_cell:nth-child(5n+2),
+.user_page .game_grid_widget .game_cell:nth-child(5n+3) {
+  grid-column: span 2 !important;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+4),
+.user_page .game_grid_widget .game_cell:nth-child(5n+5) {
+  grid-column: span 3 !important;
+}
+
+/* ---------- 7. Collectible Indie Cartridge Game Cards ---------- */
+.user_page .game_grid_widget .game_cell:not(.hidden) {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.user_page .game_grid_widget .game_cell {
+  --card-bg: #D9F0FF;
+  --card-bg-end: #F2F9FF;
+  --card-groove: rgba(24, 111, 209, 0.22);
+  --card-ambient: rgba(43, 125, 233, 0.22);
+  --card-ambient-hover: rgba(43, 125, 233, 0.36);
+  --card-accent: #1468C7;
+  --card-pill-bg: rgba(255, 255, 255, 0.9);
+  --card-pill-text: #125296;
+  --card-tilt: -1.1deg;
+
+  position: relative;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 13px 14px 18px 14px !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--card-bg) 0%, var(--card-bg-end) 100%);
+  border-radius: 24px;
+  border: 4px solid #FFFFFF;
+  transform: rotate(var(--card-tilt));
+
+  box-shadow:
+    0 1px 2px rgba(39, 34, 59, 0.05),
+    0 8px 18px -6px rgba(39, 34, 59, 0.09),
+    0 18px 38px -16px var(--card-ambient);
+
+  transition:
+    transform 0.34s var(--spring),
+    box-shadow 0.32s ease;
+}
+
+.user_page .game_grid_widget .game_cell::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 5px;
+  margin: 0 auto 11px auto;
+  border-radius: 999px;
+  background: var(--card-groove);
+  box-shadow:
+    inset 0 1px 1px rgba(39, 34, 59, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.user_page .game_grid_widget .game_cell::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 75%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+.user_page .game_grid_widget .game_cell:hover::after {
+  left: 145%;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+2) {
+  --card-bg: #D2F7EC;
+  --card-bg-end: #EFFDF8;
+  --card-groove: rgba(14, 148, 124, 0.22);
+  --card-ambient: rgba(20, 174, 146, 0.22);
+  --card-ambient-hover: rgba(20, 174, 146, 0.35);
+  --card-accent: #0B8B74;
+  --card-pill-text: #0A6655;
+  --card-tilt: 0.9deg;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+3) {
+  --card-bg: #FFE6D1;
+  --card-bg-end: #FFF7F0;
+  --card-groove: rgba(212, 95, 41, 0.22);
+  --card-ambient: rgba(232, 113, 58, 0.22);
+  --card-ambient-hover: rgba(232, 113, 58, 0.34);
+  --card-accent: #CC541F;
+  --card-pill-text: #943B14;
+  --card-tilt: -0.8deg;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+4) {
+  --card-bg: #ECDCFF;
+  --card-bg-end: #F8F2FF;
+  --card-groove: rgba(118, 56, 220, 0.22);
+  --card-ambient: rgba(134, 69, 230, 0.22);
+  --card-ambient-hover: rgba(134, 69, 230, 0.36);
+  --card-accent: #6E30D6;
+  --card-pill-text: #5220A0;
+  --card-tilt: 0.7deg;
+}
+
+.user_page .game_grid_widget .game_cell:nth-child(5n+5) {
+  --card-bg: #FFF0B8;
+  --card-bg-end: #FFFBEA;
+  --card-groove: rgba(191, 118, 0, 0.24);
+  --card-ambient: rgba(214, 146, 12, 0.22);
+  --card-ambient-hover: rgba(214, 146, 12, 0.36);
+  --card-accent: #B86E00;
+  --card-pill-text: #7D4A00;
+  --card-tilt: -0.9deg;
+}
+
+.user_page .game_grid_widget .game_cell:hover {
+  z-index: 4;
+  transform: translateY(-10px) rotate(0deg) scale(1.022);
+  box-shadow:
+    0 3px 6px rgba(39, 34, 59, 0.06),
+    0 16px 32px -10px rgba(39, 34, 59, 0.14),
+    0 30px 58px -18px var(--card-ambient-hover);
+}
+
+.user_page .game_cell .game_thumb {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow:
+    0 1px 2px rgba(39, 34, 59, 0.07),
+    0 6px 14px -6px rgba(39, 34, 59, 0.14);
+}
+
+.user_page .game_cell .game_thumb a {
+  display: block;
+}
+
+.user_page .game_cell .game_thumb img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 315 / 250;
+  object-fit: cover;
+  transition: transform 0.38s var(--spring);
+}
+
+.user_page .game_cell:hover .game_thumb img {
+  transform: scale(1.055) rotate(-0.6deg);
+}
+
+.user_page .game_cell .game_cell_data {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 6px 2px 6px;
+  flex: 1;
+}
+
+.user_page .game_cell .game_title {
+  margin: 0;
+  line-height: 1.28;
+  white-space: normal;
+  overflow: visible;
+}
+
+.user_page .game_cell .game_title a.title {
+  display: inline-block;
+  font-family: "Fredoka", "Nunito", sans-serif !important;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+.user_page .game_cell:hover .game_title a.title {
+  color: var(--card-accent) !important;
+}
+
+.user_page .game_cell .game_text {
+  font-family: "Nunito", "Segoe UI", sans-serif !important;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+}
+
+.user_page .game_cell .game_genre {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: "Space Mono", monospace !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--card-pill-text);
+  background-color: var(--card-pill-bg);
+  border-radius: 999px;
+  padding: 3px 11px;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 2px 6px -1px rgba(39, 34, 59, 0.08);
+  transition: transform 0.26s var(--spring);
+}
+
+.user_page .game_cell:hover .game_genre {
+  transform: rotate(0deg) translateY(-1px);
+}
+
+.user_page .game_cell .game_platform {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--ink-soft);
+}
+
+.user_page .game_cell .web_flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Space Mono", monospace !important;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #22C1A1 0%, #169B80 100%) !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 3px 10px -2px rgba(22, 155, 128, 0.38);
+  transition: transform 0.26s var(--spring), box-shadow 0.24s ease;
+}
+
+.user_page .game_cell .web_flag::before {
+  content: "\25B6";
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.user_page .game_cell:hover .web_flag {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px -3px rgba(22, 155, 128, 0.46);
+}
+
+.user_page .game_cell .icon {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+/* ---------- 8. Native Footer (Tetap Terlihat & Aksesibel) ---------- */
+.user_page .footer {
+  position: relative;
+  z-index: 2;
+  max-width: 1020px;
+  margin: 14px auto 28px auto;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  box-sizing: border-box;
+}
+
+.user_page .footer a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.user_page .footer a:hover {
+  color: var(--accent-coral);
+}
+
+/* ---------- 9. Responsive (Tablet & Mobile) ---------- */
+@media (max-width: 860px) {
+  .user_page .custom-intro-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 24px 22px;
+  }
+
+  .user_page .custom-intro-main {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .user_page .custom-intro-copy {
+    text-align: center;
+  }
+
+  .user_page .custom-sticker-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .user_page .game_grid_widget {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+  }
+
+  .user_page .game_grid_widget .game_cell:nth-child(5n+1),
+  .user_page .game_grid_widget .game_cell:nth-child(5n+2),
+  .user_page .game_grid_widget .game_cell:nth-child(5n+3),
+  .user_page .game_grid_widget .game_cell:nth-child(5n+4) {
+    grid-column: span 1 !important;
+  }
+
+  .user_page .game_grid_widget .game_cell:nth-child(5n+5) {
+    grid-column: span 2 !important;
+  }
+}
+
+@media (max-width: 580px) {
+  .user_page .header {
+    padding: 24px 14px 0 14px;
+  }
+
+  .user_page .inner_column,
+  .user_page .columns {
+    padding: 4px 14px 36px 14px !important;
+  }
+
+  .user_page .game_grid_widget {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  .user_page .game_grid_widget .game_cell:nth-child(n) {
+    grid-column: span 1 !important;
+    --card-tilt: 0deg;
+  }
+}
+
+/* ---------- 10. Accessibility: Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .user_page .custom-sun-halo,
+  .user_page .custom-orb,
+  .user_page .custom-hill,
+  .user_page .custom-cloud,
+  .user_page .custom-puff,
+  .user_page .custom-star,
+  .user_page .custom-bubble,
+  .user_page .custom-plus,
+  .user_page .custom-dot-charm,
+  .user_page .custom-intro-card:hover .custom-mascot {
+    animation: none;
+  }
+
+  .user_page .header h1,
+  .user_page .user_links .link_group,
+  .user_page .custom-mascot,
+  .user_page .custom-sticker,
+  .user_page .custom-games-plaque,
+  .user_page .game_grid_widget .game_cell,
+  .user_page .game_grid_widget .game_cell::after,
+  .user_page .game_cell .game_thumb img,
+  .user_page .game_cell .game_genre,
+  .user_page .game_cell .web_flag {
+    transition: none;
+  }
+}
