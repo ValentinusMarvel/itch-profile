@@ -31,14 +31,22 @@
   line-height: 1.6;
   cursor: var(--cursor-idle);
 
+  /* Warna dasar langit; titik lapis scroll ditaruh di ::before agar tanpa background-attachment: fixed */
   background-color: var(--sky-mid);
-  background-image:
-    radial-gradient(rgba(138, 102, 232, 0.13) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(43, 125, 233, 0.11) 1.5px, transparent 1.5px),
-    linear-gradient(168deg, var(--sky-top) 0%, #EFF7FF 28%, var(--sky-mid) 62%, var(--sky-bot) 100%);
-  background-size: 30px 30px, 30px 30px, 100% 100%;
-  background-position: 0 0, 15px 15px, 0 0;
-  background-attachment: scroll, fixed, fixed;
+}
+
+.user_page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(138, 102, 232, 0.13) 1.5px, transparent 1.5px);
+  background-size: 30px 30px;
+  background-position: 0 0;
 }
 
 .user_page a,
@@ -62,7 +70,7 @@
   color: var(--accent-coral);
 }
 
-/* ---------- 2. Living Multi-Depth Sky Parallax Stage (Pure CSS) ---------- */
+/* ---------- 2. Living Multi-Depth Sky Parallax Stage (GPU Composited, 60fps) ---------- */
 .user_page .custom-sky-stage {
   position: fixed;
   top: 0;
@@ -72,6 +80,14 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  contain: strict;
+  transform: translateZ(0);
+  /* Lapisan langit fixed + dot lapis kedua dipindah ke stage fixed agar scroll tidak memicu repaint */
+  background-image:
+    radial-gradient(rgba(43, 125, 233, 0.11) 1.5px, transparent 1.5px),
+    linear-gradient(168deg, var(--sky-top) 0%, #EFF7FF 28%, var(--sky-mid) 62%, var(--sky-bot) 100%);
+  background-size: 30px 30px, 100% 100%;
+  background-position: 15px 15px, 0 0;
 }
 
 .user_page .custom-sun-halo {
@@ -88,32 +104,28 @@
     rgba(255, 224, 153, 0) 72%
   );
   animation: skySunBreathe 12s ease-in-out infinite;
-  will-change: transform;
 }
 
 .user_page .custom-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(56px);
-  opacity: 0.48;
-  will-change: transform;
 }
 
 .user_page .custom-orb-mint {
-  width: 380px;
-  height: 380px;
-  bottom: 12%;
-  left: -90px;
-  background: radial-gradient(circle, #A7F3DF 0%, rgba(167, 243, 223, 0) 72%);
+  width: 460px;
+  height: 460px;
+  bottom: 4%;
+  left: -130px;
+  background: radial-gradient(circle, rgba(167, 243, 223, 0.44) 0%, rgba(167, 243, 223, 0.16) 42%, rgba(167, 243, 223, 0) 72%);
   animation: skyOrbDrift 24s ease-in-out infinite;
 }
 
 .user_page .custom-orb-peach {
-  width: 340px;
-  height: 340px;
-  top: 44%;
-  right: -80px;
-  background: radial-gradient(circle, #FFD2D9 0%, rgba(255, 210, 217, 0) 72%);
+  width: 420px;
+  height: 420px;
+  top: 40%;
+  right: -120px;
+  background: radial-gradient(circle, rgba(255, 210, 217, 0.46) 0%, rgba(255, 210, 217, 0.18) 42%, rgba(255, 210, 217, 0) 72%);
   animation: skyOrbDrift 21s ease-in-out infinite reverse;
 }
 
@@ -121,7 +133,6 @@
   position: absolute;
   bottom: -140px;
   border-radius: 50% 50% 0 0;
-  will-change: transform;
 }
 
 .user_page .custom-hill-back {
@@ -151,7 +162,6 @@
 .user_page .custom-cloud {
   position: absolute;
   left: -220px;
-  will-change: transform;
 }
 
 .user_page .custom-puff {
@@ -166,7 +176,6 @@
     28px 6px 0 -6px rgba(255, 255, 255, 0.86),
     0 12px 24px -8px rgba(84, 146, 214, 0.16);
   animation: skyCloudBob 7s ease-in-out infinite;
-  will-change: transform;
 }
 
 .user_page .custom-puff::before {
@@ -300,7 +309,6 @@
     50% 100%, 38% 62%, 0% 50%, 38% 38%
   );
   opacity: 0.78;
-  will-change: transform, opacity;
 }
 
 .user_page .custom-star-1 { top: 15%; left: 9%; background: #FFCA3A; animation: skyStarTwinkle 5.5s ease-in-out infinite; }
@@ -321,7 +329,6 @@
   );
   border: 1.5px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 4px 12px rgba(59, 139, 235, 0.12);
-  will-change: transform;
 }
 
 .user_page .custom-bubble-1 { width: 26px; height: 26px; top: 34%; left: 7%; animation: skyBubbleFloat 11s ease-in-out infinite; }
@@ -334,7 +341,6 @@
   width: 14px;
   height: 14px;
   opacity: 0.52;
-  will-change: transform;
 }
 .user_page .custom-plus::before,
 .user_page .custom-plus::after {
@@ -353,7 +359,6 @@
   position: absolute;
   border-radius: 50%;
   opacity: 0.65;
-  will-change: transform;
 }
 .user_page .custom-dot-1 { width: 9px; height: 9px; top: 51%; right: 12%; background: #FFB563; animation: skyBubbleFloat 8.5s ease-in-out infinite -1s; }
 .user_page .custom-dot-2 { width: 8px; height: 8px; top: 39%; left: 14%; background: #C084FC; animation: skyBubbleFloat 9.8s ease-in-out infinite -4s; }
@@ -364,8 +369,8 @@
   50% { transform: scale(1.08) translate3d(-12px, 10px, 0); }
 }
 @keyframes skyOrbDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(24px, -18px, 0); }
 }
 @keyframes skyHillSway {
   0%, 100% { transform: translate3d(0, 0, 0); }
@@ -399,22 +404,33 @@
 }
 
 /* ---------- 3. Unified Die-Cut Title Sticker & Live itch.io Layout Fixes ---------- */
-.user_page .header {
+.user_page .header,
+.user_page #profile_header {
   position: relative;
   z-index: 3;
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 36px 22px 0 22px;
-  text-align: center;
+  max-width: 1020px !important;
+  margin: 0 auto !important;
+  padding: 34px 22px 0 22px !important;
+  text-align: center !important;
   box-sizing: border-box;
 }
 
-.user_page .header h1 {
-  display: inline-block;
-  margin: 0;
-  padding: 6px 14px;
+.user_page .header .text_header {
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+.user_page .header h1,
+.user_page #profile_header h1,
+.user_page .text_header > h1 {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 4px 14px !important;
   font-family: "Silkscreen", "Fredoka", monospace !important;
-  font-size: clamp(28px, 4.5vw, 44px);
+  font-size: clamp(28px, 4.5vw, 44px) !important;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -430,27 +446,39 @@
     2px -2px 0 #FFFFFF,
     -2px -2px 0 #FFFFFF,
     0 6px 16px rgba(39, 34, 59, 0.14);
-  transition: transform 0.3s var(--spring);
+  transition: transform 0.28s var(--spring);
 }
 
-.user_page .header h1:hover {
+.user_page .header h1:hover,
+.user_page #profile_header h1:hover,
+.user_page .text_header > h1:hover {
   transform: rotate(0deg) scale(1.04) translateY(-2px);
 }
 
-.user_page .inner_column,
+/* Jangan beri z-index pada .profile_content agar .custom-sky-stage tetap bebas di z-index: 0 */
+.user_page .profile_content {
+  max-width: 1020px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 22px 36px 22px !important;
+  box-sizing: border-box !important;
+}
+
 .user_page .columns {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  max-width: 1020px !important;
   width: 100% !important;
-  margin: 0 auto !important;
-  padding: 4px 22px 48px 22px !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
   box-sizing: border-box !important;
-  gap: 8px !important;
 }
 
 .user_page .profile_column,
+.user_page .game_column,
 .user_page .grid_column {
   position: static !important;
   top: auto !important;
@@ -467,8 +495,10 @@
 .user_page .profile_column {
   display: flex !important;
   flex-direction: column !important;
+  z-index: auto !important;
 }
 
+.user_page .game_column,
 .user_page .grid_column {
   position: relative !important;
   z-index: 2 !important;
@@ -480,10 +510,17 @@
   order: -1;
   display: flex !important;
   justify-content: center !important;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 6px 0 18px 0 !important;
+  gap: 10px;
+  margin: 8px 0 22px 0 !important;
   padding: 0 !important;
+}
+
+.user_page .user_links .svgicon {
+  width: 14px !important;
+  height: 13px !important;
+  opacity: 0.78;
 }
 
 .user_page .user_links .link_group {
@@ -533,9 +570,7 @@
   gap: 28px;
   padding: 26px 30px;
   margin-bottom: 30px;
-  background: linear-gradient(135deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 249, 236, 0.92) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(135deg, rgba(255, 253, 248, 0.97) 0%, rgba(255, 249, 236, 0.96) 100%);
   border-radius: 26px;
   border: 4px solid #FFFFFF;
   box-shadow:
@@ -703,11 +738,11 @@
 }
 
 .user_page .custom-games-heading::before {
-  background: linear-gradient(90deg, rgba(39, 34, 59, 0) 0%, rgba(39, 34, 59, 0.18) 100%);
+  background: linear-gradient(90deg, rgba(39, 34, 59, 0) 0%, rgba(39, 34, 59, 0.24) 100%);
 }
 
 .user_page .custom-games-heading::after {
-  background: linear-gradient(90deg, rgba(39, 34, 59, 0.18) 0%, rgba(39, 34, 59, 0) 100%);
+  background: linear-gradient(90deg, rgba(39, 34, 59, 0.24) 0%, rgba(39, 34, 59, 0) 100%);
 }
 
 .user_page .custom-games-plaque {
@@ -750,6 +785,7 @@
 .user_page .game_grid_widget {
   display: grid !important;
   grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
   gap: 26px !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -758,8 +794,16 @@
   font-size: 16px !important;
 }
 
+/* Specificity rendah (0,1,0) pada display agar status HIDDEN bawaan itch.io selalu menang */
+.user_page :where(.game_grid_widget .game_cell) {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Menjaga game berstatus HIDDEN di Edit theme tetap tersembunyi */
 .user_page .game_grid_widget .game_cell.hidden,
+.user_page .game_grid_widget .game_cell[class*="hidden"],
+.user_page .game_grid_widget .game_cell[hidden],
 .user_page .game_grid_widget .game_cell[style*="display: none"],
 .user_page .game_grid_widget .game_cell[style*="display:none"] {
   display: none !important;
@@ -776,24 +820,19 @@
   grid-column: span 3 !important;
 }
 
-/* ---------- 7. Collectible Indie Cartridge Game Cards ---------- */
-.user_page .game_grid_widget .game_cell:not(.hidden) {
-  display: flex !important;
-  flex-direction: column !important;
-}
-
+/* ---------- 7. Collectible Indie Cartridge Game Cards (GPU-Smooth Hover) ---------- */
 .user_page .game_grid_widget .game_cell {
   --card-bg: #D9F0FF;
   --card-bg-end: #F2F9FF;
   --card-groove: rgba(24, 111, 209, 0.22);
   --card-ambient: rgba(43, 125, 233, 0.22);
-  --card-ambient-hover: rgba(43, 125, 233, 0.36);
   --card-accent: #1468C7;
   --card-pill-bg: rgba(255, 255, 255, 0.9);
   --card-pill-text: #125296;
   --card-tilt: -1.1deg;
 
   position: relative;
+  contain: layout style;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
@@ -804,16 +843,15 @@
   background: linear-gradient(165deg, var(--card-bg) 0%, var(--card-bg-end) 100%);
   border-radius: 24px;
   border: 4px solid #FFFFFF;
-  transform: rotate(var(--card-tilt));
+  transform: translate3d(0, 0, 0) rotate(var(--card-tilt));
 
   box-shadow:
     0 1px 2px rgba(39, 34, 59, 0.05),
     0 8px 18px -6px rgba(39, 34, 59, 0.09),
-    0 18px 38px -16px var(--card-ambient);
+    0 18px 34px -16px var(--card-ambient);
 
-  transition:
-    transform 0.34s var(--spring),
-    box-shadow 0.32s ease;
+  /* Hanya animasikan transform (pure GPU compositor, nol repaint saat scroll) */
+  transition: transform 0.28s var(--spring);
 }
 
 .user_page .game_grid_widget .game_cell::before {
@@ -833,7 +871,7 @@
   content: "";
   position: absolute;
   top: -40%;
-  left: -130%;
+  left: 0;
   width: 75%;
   height: 180%;
   background: linear-gradient(
@@ -842,13 +880,13 @@
     rgba(255, 255, 255, 0.48) 50%,
     rgba(255, 255, 255, 0) 80%
   );
-  transform: skewX(-18deg);
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
   pointer-events: none;
-  transition: left 0.65s ease;
+  transition: transform 0.55s ease;
 }
 
 .user_page .game_grid_widget .game_cell:hover::after {
-  left: 145%;
+  transform: translate3d(220%, 0, 0) skewX(-18deg);
 }
 
 .user_page .game_grid_widget .game_cell:nth-child(5n+2) {
@@ -856,7 +894,6 @@
   --card-bg-end: #EFFDF8;
   --card-groove: rgba(14, 148, 124, 0.22);
   --card-ambient: rgba(20, 174, 146, 0.22);
-  --card-ambient-hover: rgba(20, 174, 146, 0.35);
   --card-accent: #0B8B74;
   --card-pill-text: #0A6655;
   --card-tilt: 0.9deg;
@@ -867,7 +904,6 @@
   --card-bg-end: #FFF7F0;
   --card-groove: rgba(212, 95, 41, 0.22);
   --card-ambient: rgba(232, 113, 58, 0.22);
-  --card-ambient-hover: rgba(232, 113, 58, 0.34);
   --card-accent: #CC541F;
   --card-pill-text: #943B14;
   --card-tilt: -0.8deg;
@@ -878,7 +914,6 @@
   --card-bg-end: #F8F2FF;
   --card-groove: rgba(118, 56, 220, 0.22);
   --card-ambient: rgba(134, 69, 230, 0.22);
-  --card-ambient-hover: rgba(134, 69, 230, 0.36);
   --card-accent: #6E30D6;
   --card-pill-text: #5220A0;
   --card-tilt: 0.7deg;
@@ -889,7 +924,6 @@
   --card-bg-end: #FFFBEA;
   --card-groove: rgba(191, 118, 0, 0.24);
   --card-ambient: rgba(214, 146, 12, 0.22);
-  --card-ambient-hover: rgba(214, 146, 12, 0.36);
   --card-accent: #B86E00;
   --card-pill-text: #7D4A00;
   --card-tilt: -0.9deg;
@@ -897,18 +931,14 @@
 
 .user_page .game_grid_widget .game_cell:hover {
   z-index: 4;
-  transform: translateY(-10px) rotate(0deg) scale(1.022);
-  box-shadow:
-    0 3px 6px rgba(39, 34, 59, 0.06),
-    0 16px 32px -10px rgba(39, 34, 59, 0.14),
-    0 30px 58px -18px var(--card-ambient-hover);
+  transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.022);
 }
 
 .user_page .game_cell .game_thumb {
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
-  border-radius: 16px;
+  border-radius: 16px !important;
   overflow: hidden;
   background-color: #FFFFFF;
   border: 3px solid #FFFFFF;
@@ -932,7 +962,7 @@
 }
 
 .user_page .game_cell:hover .game_thumb img {
-  transform: scale(1.055) rotate(-0.6deg);
+  transform: scale3d(1.05, 1.05, 1) rotate(-0.6deg);
 }
 
 .user_page .game_cell .game_cell_data {
@@ -944,6 +974,8 @@
 }
 
 .user_page .game_cell .game_title {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
   margin: 0;
   line-height: 1.28;
   white-space: normal;
@@ -1023,7 +1055,7 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 3px 10px -2px rgba(22, 155, 128, 0.38);
-  transition: transform 0.26s var(--spring), box-shadow 0.24s ease;
+  transition: transform 0.26s var(--spring);
 }
 
 .user_page .game_cell .web_flag::before {
@@ -1033,10 +1065,7 @@
 }
 
 .user_page .game_cell:hover .web_flag {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 6px 14px -3px rgba(22, 155, 128, 0.46);
+  transform: translate3d(0, -2px, 0) scale(1.04);
 }
 
 .user_page .game_cell .icon {
@@ -1044,26 +1073,53 @@
   opacity: 0.8;
 }
 
-/* ---------- 8. Native Footer (Tetap Terlihat & Aksesibel) ---------- */
+/* ---------- 8. Native Footer (Sibling of .user_page di live itch.io) ---------- */
+.user_page + .footer,
 .user_page .footer {
   position: relative;
-  z-index: 2;
-  max-width: 1020px;
-  margin: 14px auto 28px auto;
-  padding: 14px 20px;
-  text-align: center;
-  font-size: 13px;
-  color: var(--ink-soft);
+  z-index: 3;
+  border-top: none !important;
+  background: transparent !important;
+  font-family: "Nunito", "Fredoka", "Segoe UI", sans-serif !important;
+  font-size: 13px !important;
+  color: #5A5373 !important;
+  text-align: center !important;
   box-sizing: border-box;
+  cursor: url("https://img.itch.zone/aW1nLzMzNzUzODA1LnBuZw==/original/DNQjfo.png") 2 2, auto;
 }
 
+.user_page + .footer {
+  position: absolute !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.user_page + .footer .footer_inner,
+.user_page .footer .footer_inner {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px;
+  max-width: 1020px !important;
+  margin: 0 auto !important;
+  padding: 14px 20px !important;
+  text-align: center !important;
+}
+
+.user_page + .footer a,
 .user_page .footer a {
-  color: var(--ink);
-  font-weight: 700;
+  color: #27223B !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease;
+  cursor: url("https://img.itch.zone/aW1nLzMzNzUzODIwLnBuZw==/original/UjL0WD.png") 8 2, pointer;
 }
 
+.user_page + .footer a:hover,
 .user_page .footer a:hover {
-  color: var(--accent-coral);
+  color: #F25F70 !important;
 }
 
 /* ---------- 9. Responsive (Tablet & Mobile) ---------- */
@@ -1108,13 +1164,13 @@
 }
 
 @media (max-width: 580px) {
-  .user_page .header {
-    padding: 24px 14px 0 14px;
+  .user_page .header,
+  .user_page #profile_header {
+    padding: 24px 14px 0 14px !important;
   }
 
-  .user_page .inner_column,
-  .user_page .columns {
-    padding: 4px 14px 36px 14px !important;
+  .user_page .profile_content {
+    padding: 0 14px 36px 14px !important;
   }
 
   .user_page .game_grid_widget {

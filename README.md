@@ -9,7 +9,7 @@ itch.io limits profile Custom CSS to 5,120 characters, so this repository hosts 
 - `profile.css`: full stylesheet scoped under `.user_page` (sunlit parallax sky, clouds, booklet bio card, 3+2 game grid, custom cursors, responsive layout, and reduced-motion rules)
 - `bio.html`: profile bio markup using `custom-` class prefixes and no HTML comments
 - `itch-import.css`: short loader snippet to paste into itch.io Edit theme -> Custom CSS
-- `preview.html`: local browser preview replicating itch.io profile DOM, `mode_sidebar`, and hidden game states
+- `preview.html`: local browser preview replicating itch.io live profile DOM, `mode_column`, sibling `.footer`, and hidden game states
 - `assets/cursor-default.png` and `assets/cursor-hover.png`: 32x32 pixel cursor source files (hosted on `img.itch.zone` for live use)
 
 ## How to install on itch.io
@@ -26,11 +26,11 @@ Edit `profile.css` locally and preview changes in `preview.html`. When ready to 
 ```bash
 git add profile.css
 git commit -m "style: update profile theme"
-git tag v1.0.1
+git tag v1.0.2
 git push origin main --tags
 ```
 
-Then update `@v1.0.0` to `@v1.0.1` in itch.io's **Custom CSS** box so jsDelivr serves the new version immediately without waiting for branch cache expiration.
+Then update `@v1.0.1` to `@v1.0.2` in itch.io's **Custom CSS** box so jsDelivr serves the new version immediately without waiting for branch cache expiration.
 
 ## Compliance with itch.io CSS rules
 

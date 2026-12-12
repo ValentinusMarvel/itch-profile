@@ -21,37 +21,51 @@
     }
     .mock-itch-topbar .badge { background: #fa5c5c; color: #fff; font-weight: 700; padding: 3px 9px; border-radius: 4px; font-size: 11px; }
     .mock-icon { display: inline-block; width: 14px; height: 14px; vertical-align: middle; }
-    /* Simulasi rule agresif itch.io mode_sidebar + game hidden untuk memastikan override bekerja */
-    .user_page.mode_sidebar .profile_column { position: sticky; top: 20px; width: 300px; }
-    .user_page.mode_sidebar .grid_column { width: 340px; }
-    .user_page.mode_sidebar .game_grid_widget .game_cell { width: 315px; display: inline-block; }
-    .user_page .game_cell.hidden { display: none; }
-    .user_page .game_cell .web_flag { background: #dcd0c0; color: #333; }
+    /* Simulasi rule asli itch.io user.css (header, mode_column, hidden game, footer) */
+    .user_page_wrap { display: flow-root; position: relative; padding-bottom: 50px; }
+    .inner_column { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .user_page .header { margin-bottom: 20px; }
+    .user_page .text_header > h1 { font-size: 2.4285714286em; margin: 40px 0 5px 0; }
+    .user_page.mode_column .columns { display: flex; align-items: flex-start; min-height: 400px; }
+    .user_page.mode_column .columns > * { position: sticky; top: 10px; }
+    .user_page.mode_column .profile_column { min-width: 0; flex: 1; }
+    .user_page.mode_column .game_column { width: 315px; margin-left: 40px; }
+    .user_page.mode_column .user_game_grid .game_cell { width: 315px; }
+    .game_grid_widget { align-items: start; }
+    .user_page .game_cell .web_flag { background: #f5d9a9; color: #27223B; }
+    .footer { position: absolute; bottom: 0; left: 0; right: 0; border-top: 1px solid #f5d9a9; font-size: 12px; }
+    .footer .footer_inner { max-width: 960px; padding: 10px 20px; margin: 0 auto; }
+    .footer a { color: #2B7DE9; text-decoration: underline; }
   </style>
   <link rel="stylesheet" href="./profile.css">
 </head>
-<body class="user_page mode_sidebar">
+<body>
   <div class="mock-itch-topbar">
-    <div><strong>itch.io Local Preview (Full Unreduced)</strong> : valentinusmarvel.itch.io</div>
+    <div><strong>itch.io Local Preview (Live DOM Match)</strong> : valentinusmarvel.itch.io</div>
     <span class="badge">FULL QUALITY</span>
   </div>
 
-  <div class="header">
-    <h1>ValentinusMarvel</h1>
-  </div>
-
-  <div class="inner_column columns">
-    <div class="profile_column">
-      <div class="user_links">
-        <div class="link_group">
-          <svg class="mock-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M4 6h16l1 4H3l1-4zm0 6h16v8H4v-8zm5 2v4h6v-4H9z"/>
-          </svg>
-          <a href="https://valentinusmarvel.itch.io" target="_blank" rel="noopener">ValentinusMarvel</a>
+  <div class="user_page_wrap" id="wrapper">
+    <div class="user_page page_widget base_widget mode_column" id="user_6869870">
+      <div class="header" id="profile_header">
+        <div class="inner_column text_header">
+          <h1>ValentinusMarvel</h1>
         </div>
       </div>
 
-      <div class="user_profile">
+      <div class="inner_column profile_content">
+        <div class="columns">
+          <div class="column profile_column">
+            <div class="user_links user_links_widget base_widget">
+              <span class="link_group">
+                <svg class="svgicon mock-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 6h16l1 4H3l1-4zm0 6h16v8H4v-8zm5 2v4h6v-4H9z"/>
+                </svg>
+                <a href="https://valentinusmarvel.itch.io" target="_blank" rel="noopener">ValentinusMarvel</a>
+              </span>
+            </div>
+
+            <div class="user_profile formatted_description">
         <div class="custom-sky-stage" aria-hidden="true">
           <span class="custom-sun-halo"></span>
           <span class="custom-orb custom-orb-mint"></span>
@@ -120,11 +134,11 @@
         <div class="custom-games-heading">
           <span class="custom-games-plaque">Games</span>
         </div>
-      </div>
-    </div>
+            </div>
+          </div>
 
-    <div class="grid_column">
-      <div class="game_grid_widget user_game_grid">
+          <div class="column game_column">
+            <div class="game_grid_widget base_widget user_game_grid">
         <div class="game_cell">
           <div class="game_thumb">
             <a href="https://valentinusmarvel.itch.io" target="_blank" rel="noopener">
@@ -206,19 +220,24 @@
           </div>
         </div>
 
-        <!-- Simulasi Nepotical (HIDDEN) untuk memastikan tetap tersembunyi -->
-        <div class="game_cell hidden">
-          <div class="game_cell_data">
-            <div class="game_title"><a class="title" href="#">Nepotical</a></div>
+              <!-- Simulasi Nepotical (HIDDEN via inline style seperti live itch.io) -->
+              <div class="game_cell" style="display: none;">
+                <div class="game_cell_data">
+                  <div class="game_title"><a class="title" href="#">Nepotical</a></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="footer">
-    <a href="https://itch.io" target="_blank" rel="noopener">itch.io</a> ·
-    <a href="https://valentinusmarvel.itch.io" target="_blank" rel="noopener">Community profile</a>
+    <div class="footer">
+      <div class="footer_inner">
+        <a href="https://itch.io" target="_blank" rel="noopener">itch.io</a> ·
+        <a href="https://valentinusmarvel.itch.io" target="_blank" rel="noopener">Community profile</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>
